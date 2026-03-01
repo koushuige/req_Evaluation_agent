@@ -1,0 +1,19 @@
+services:
+  evaluation-agent:
+    build: .
+    ports:
+      - "7860:7860"
+    volumes:
+      # 持久化存储
+      - ./storage:/app/storage
+      - ./config.json:/app/config.json
+    environment:
+      # 可以在这里配置环境变量
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    # 资源限制（2C2G 优化）
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
